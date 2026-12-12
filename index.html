@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaunas – Urban and industrial form and surface heat, 2005–2025 (3D WebGIS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="topnav">
+  <a href="#hero" class="brand">KAUNAS<span>WebGIS</span></a>
+  <div class="links">
+    <a href="#skyline">Heat skyline</a>
+    <a href="#thermal">LST analysis</a>
+    <a href="#time">Time machine</a>
+    <a href="#seasons">Seasons</a>
+    <a href="#pleiades">Pléiades</a>
+    <a href="#form">Urban form</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#ai">Deep learning</a>
+    <a href="#context">Climate &amp; people</a>
+    <a href="#method">Method</a>
+  </div>
+  <button id="presentBtn" title="Presentation mode: arrow keys move between sections, Esc leaves">▶ Present</button>
+</nav>
+
+<!-- HERO : 3D city -->
+<section id="hero" class="full">
+  <div id="deckHero" class="deckwrap"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <p class="kicker">Master 2 GMS · Advanced Remote Sensing and Spatial Modelling · 2005–2025 · in 3D</p>
+    <h1>Kaunas, surface heat and urban form</h1>
+    <p class="sub">How urban and industrial form heats a Baltic city — twenty summers of Landsat thermal data, a 0.5&nbsp;m Pléiades image and 63,596 buildings in three dimensions.</p>
+    <p class="authors">ARHAB Ahmed · BEN AATA Saad Eddine · BOUKHARI Moundir</p>
+    <div class="hero-kpis">
+      <div><b>+6.8 °C</b><span>mean summer urban heat island, 2005–2025</span></div>
+      <div><b>0.84</b><span>overall accuracy of the Pléiades classification</span></div>
+      <div><b>R² 0.89</b><span>LST explained by land-cover fractions</span></div>
+    </div>
+    <p class="hint">Drag to rotate · scroll to zoom · hover a building</p>
+  </div>
+  <div class="legend-bar" id="heroLegend"></div>
+</section>
+
+<!-- SKYLINE -->
+<section id="skyline" class="full">
+  <div id="deckSkyline" class="deckwrap"></div>
+  <div class="panel left">
+    <h2>The thermal skyline</h2>
+    <p>Each column is a 240&nbsp;m block of the city. Its height and colour are the summer surface temperature. The hot ridge follows the industrial belt and the dense centre; the river and the forests cut deep cool valleys.</p>
+    <div class="btnrow" id="skyMode">
+      <button data-m="LST" class="on">Summer LST</button>
+      <button data-m="LST_tend">Trend 2005–25</button>
+      <button data-m="f_bati">Building share</button>
+    </div>
+    <div id="skyLegend" class="legend-small"></div>
+  </div>
+</section>
+
+<!-- LST ANALYSIS -->
+<section id="thermal" class="charts">
+  <h2>Reading the thermal record</h2>
+  <p class="lead">Thermal classes, thermal profiles, the urban–rural gradient and the significance of twenty years of change: the core of the land surface temperature study.</p>
+  <div class="grid2">
+    <figure><img src="img/an_thermal_classes.jpg" alt="Thermal classes"><figcaption>Five thermal classes (mean ± SD of each summer) and their share inside the city, 2005–2025</figcaption></figure>
+    <figure><img src="img/an_profiles.jpg" alt="Thermal profiles"><figcaption>West–east and south–north thermal profiles across the city, five summers</figcaption></figure>
+    <figure><img src="img/an_gradient.jpg" alt="Gradient"><figcaption>Summer LST falls about 7 °C from the centre to 15 km out</figcaption></figure>
+    <figure><img src="img/an_trend_sig.jpg" alt="Significant trends"><figcaption>Only significant trends (p &lt; 0.05) are coloured</figcaption></figure>
+    <figure><img src="img/an_utfvi.jpg" alt="UTFVI"><figcaption>Urban Thermal Field Variance Index, 2025, and the share of the worst class every summer</figcaption></figure>
+    <figure><img src="img/an_buildings.jpg" alt="Buildings"><figcaption>LST under each building, by type and by footprint size</figcaption></figure>
+  </div>
+</section>
+
+<!-- TIME MACHINE -->
+<section id="time" class="split">
+  <div class="text">
+    <h2>Twenty summers, one slider</h2>
+    <p>Summer (June–August) median surface temperature from every clear Landsat 5, 7, 8 and 9 scene, 2005 to 2025. Move the slider, or press play. Then drag the white bar on the right-hand map to compare 2005 and 2025 directly.</p>
+    <div class="slider">
+      <button id="play">▶</button>
+      <input type="range" id="year" min="0" max="4" step="1" value="4">
+      <span id="yearLabel">2025</span>
+    </div>
+    <div id="timeLegend" class="legend-small"></div>
+    <p class="note">Landsat 7 stripes (2005–2012) are a sensor artefact (SLC-off), not a pattern on the ground.</p>
+  </div>
+  <div class="maps2">
+    <div id="mapTime" class="map"></div>
+    <div class="swipewrap">
+      <div id="mapA" class="map"></div>
+      <div id="mapB" class="map clip"></div>
+      <div id="swipeHandle"><span>2005 ◂ ▸ 2025</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons" class="split rev">
+  <div id="mapSeason" class="map big"></div>
+  <div class="text">
+    <h2>The heat island has seasons</h2>
+    <p>The gap between city and countryside is strongest in summer and almost vanishes in winter, when snow and low sun even out the surfaces.</p>
+    <div class="btnrow" id="seasonBtns">
+      <button data-s="spring">Spring</button><button data-s="summer" class="on">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button>
+    </div>
+    <div id="seasonLegend" class="legend-small"></div>
+    <canvas id="chSeasons" height="210"></canvas>
+  </div>
+</section>
+
+<!-- PLEIADES -->
+<section id="pleiades" class="split">
+  <div class="text">
+    <h2>Pléiades at 0.5&nbsp;m</h2>
+    <p>A Random Forest trained on labels built automatically from OpenStreetMap, ESA WorldCover and spectral rules splits Kaunas into seven classes. Validation on spatial 500&nbsp;m blocks: overall accuracy 0.838, κ&nbsp;0.811.</p>
+    <div class="btnrow" id="pleiBtns">
+      <button data-l="classification" class="on">Classification</button><button data-l="ndvi">NDVI</button><button data-l="landsat_rgb">Landsat 15 m</button>
+    </div>
+    <div id="pleiLegend" class="legend-small"></div>
+    <table class="tbl" id="valTable"></table>
+  </div>
+  <div id="mapPlei" class="map big"></div>
+</section>
+<section class="gallery">
+  <h3>Does the classification look right? Pléiades next to the classes</h3>
+  <div class="grid2" style="margin-bottom:18px">
+    <figure><img src="img/an_qgis_pair.jpg" alt="Pléiades vs classification"><figcaption>Same QGIS view: Pléiades 0.5 m and the Random Forest classes along the Nemunas</figcaption></figure>
+    <figure><img src="img/an_cls_vs_pleiades.jpg" alt="Windows"><figcaption>Two 512 m test windows: Pléiades true colour, classification and NDVI on exactly the same coordinates</figcaption></figure>
+  </div>
+  <h3>Close-ups from our QGIS project</h3>
+  <div class="grid4">
+    <figure><img src="img/qgis_pleiades_stadium.jpg" alt="Pléiades close-up"><figcaption>Pléiades 0.5 m, Ąžuolynas park and stadium</figcaption></figure>
+    <figure><img src="img/qgis_pleiades_zoom.jpg" alt="Pléiades zoom"><figcaption>Pléiades pansharpened image</figcaption></figure>
+    <figure><img src="img/qgis_ndvi_zoom.jpg" alt="NDVI zoom"><figcaption>NDVI along the Nemunas</figcaption></figure>
+    <figure><img src="img/qgis_classification_zoom.jpg" alt="Classification zoom"><figcaption>Random Forest classes, same view</figcaption></figure>
+  </div>
+</section>
+
+<!-- URBAN FORM -->
+<section id="form" class="split rev">
+  <div id="mapForm" class="map big"></div>
+  <div class="text">
+    <h2>Urban form sets the temperature</h2>
+    <p>Every 240&nbsp;m cell gets an urban-form type inspired by Local Climate Zones. Industrial zones and compact low-rise blocks are the hottest; dense trees and water the coolest — about ten degrees apart. Click a cell.</p>
+    <canvas id="chTypo" height="260"></canvas>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers" class="charts">
+  <h2>The story in numbers</h2>
+  <div class="grid2">
+    <div class="card"><h4>City vs countryside, every summer</h4><canvas id="chSuhi"></canvas></div>
+    <div class="card"><h4>Surface temperature by Pléiades class (2025)</h4><canvas id="chClass"></canvas></div>
+    <div class="card"><h4>What heats and what cools a block (OLS, n = 2,711, R² = 0.89)</h4><canvas id="chReg"></canvas></div>
+    <div class="card"><h4>Land cover of Kaunas (ha)</h4><canvas id="chArea"></canvas></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai" class="charts">
+  <h2>Deep learning: SAM finds the buildings</h2>
+  <p class="lead">Meta's Segment Anything Model, prompted with OpenStreetMap boxes, outlines roofs on the Pléiades image. Mean IoU against OSM footprints: 0.54 and 0.56 on two test windows, run on a plain CPU.</p>
+  <figure class="wide"><img src="img/D4_SAM_fenetre1.png" alt="SAM window 1"></figure>
+  <figure class="wide"><img src="img/D4_SAM_fenetre2.png" alt="SAM window 2"></figure>
+  <h3>Landsat pansharpening checked against Pléiades</h3>
+  <figure class="wide"><img src="img/L3_comparaison_visuelle.png" alt="Pansharpening comparison"></figure>
+  <table class="tbl" id="psTable"></table>
+</section>
+
+<!-- 3D GALLERY -->
+<section id="gallery3d" class="charts dark">
+  <h2>3D views</h2>
+  <div class="grid3">
+    <figure><img src="img/view_city_LST.png" alt="3D city"><figcaption>Central Kaunas, buildings coloured by summer LST</figcaption></figure>
+    <figure><img src="img/view_thermal_relief.png" alt="Thermal relief"><figcaption>The thermal landscape, temperature as height</figcaption></figure>
+    <figure><a href="cube.html" target="_blank"><img src="img/view_space_time_cube.png" alt="Space-time cube"></a><figcaption>Space–time cube, 2005 → 2025 — <a href="cube.html" target="_blank">open the interactive 3D cube</a></figcaption></figure>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section id="context" class="charts">
+  <h2>Climate, air and people</h2>
+  <div class="grid3">
+    <div class="card"><h4>Summer air temperature (ERA5-Land) and SUHI</h4><canvas id="chEra"></canvas></div>
+    <div class="card"><h4>Tropospheric NO₂, Sentinel-5P (µmol/m²)</h4><canvas id="chNo2"></canvas></div>
+    <div class="card"><h4>Population and built-up area (GHSL)</h4><canvas id="chGhsl"></canvas></div>
+  </div>
+  <p class="note">Kaunas: 157 km², 304,114 inhabitants (1 Jan 2025), Free Economic Zone of 1,054 ha with more than 130 companies, mostly manufacturing.</p>
+</section>
+
+<!-- METHOD -->
+<section id="method" class="charts">
+  <h2>How we did it</h2>
+  <div class="steps">
+    <div><b>1</b><h4>Landsat LST</h4><p>Collection 2 Level-2, 2005–2025, summer medians in Google Earth Engine, urban vs 10 km rural ring, trend in °C per decade.</p></div>
+    <div><b>2</b><h4>Pléiades classification</h4><p>0.5 m pansharpened image, spectral indices and texture, automatic labels, Random Forest, spatial-block validation.</p></div>
+    <div><b>3</b><h4>Crossings</h4><p>Class fractions on the 30 m Landsat grid and a 240 m grid, LCZ-style typology, Spearman correlations and OLS.</p></div>
+    <div><b>4</b><h4>Context</h4><p>ERA5-Land climate, Sentinel-5P NO₂ and CO, GHSL population and built-up surface.</p></div>
+    <div><b>5</b><h4>Pansharpening</h4><p>Landsat 30 → 15 m with SFIM and HSV, checked with ERGAS and against Pléiades NDVI.</p></div>
+    <div><b>6</b><h4>3D &amp; deep learning</h4><p>OSM + GHSL building heights, SAM segmentation, deck.gl and Python 3D views.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="authors">ARHAB Ahmed · BEN AATA Saad Eddine · BOUKHARI Moundir</p>
+  <p class="small">Sébastien Gadal, Aix-Marseille Université, CNRS UMR 7300 ESPACE, 2026-2027</p>
+  <p class="tiny">Data: USGS Landsat Collection 2 · Airbus Pléiades · ESA WorldCover · OpenStreetMap contributors · Copernicus ERA5-Land and Sentinel-5P · JRC GHSL. Libraries: deck.gl, MapLibre GL, Chart.js.</p>
+</footer>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/deckgl.min.js"></script>
+<script src="lib/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
